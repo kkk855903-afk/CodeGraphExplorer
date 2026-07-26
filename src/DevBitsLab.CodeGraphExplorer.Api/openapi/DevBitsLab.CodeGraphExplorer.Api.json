@@ -1,0 +1,2789 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "DevBitsLab.CodeGraphExplorer.Api | v1",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/meta": {
+      "get": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "GetApplicationMetadata",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppInfoDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health/mcp": {
+      "get": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "GetMcpHealth",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/McpHealthDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "499": {
+            "description": "Client Closed Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/scopes": {
+      "get": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "ListScopes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ScopeStatusDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "499": {
+            "description": "Client Closed Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/symbols/search": {
+      "get": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "SearchSymbols",
+        "parameters": [
+          {
+            "name": "scopeId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fileHint",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SymbolSearchResultDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "499": {
+            "description": "Client Closed Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/source": {
+      "post": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "ReadSourceSegment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceSegmentRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceSegmentDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/paths": {
+      "post": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "StartPathQuery",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathQueryDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PathResultDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "499": {
+            "description": "Client Closed Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/path-sessions": {
+      "post": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "StartPathSession",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathQueryDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PathSessionDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "499": {
+            "description": "Client Closed Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/paths/{queryId}/events": {
+      "get": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "StreamPathProgress",
+        "parameters": [
+          {
+            "name": "queryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/PathProgressEventDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/paths/{queryId}": {
+      "delete": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "CancelPathSession",
+        "parameters": [
+          {
+            "name": "queryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Accepted"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history": {
+      "get": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "ListQueryHistory",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/QueryHistoryEntryDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "ClearQueryHistory",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/v1/privacy": {
+      "get": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "GetDesktopPrivacy",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DesktopPrivacySettingsDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "SetDesktopPrivacy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesktopPrivacySettingsDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DesktopPrivacySettingsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/diagnostics/metrics": {
+      "get": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "GetDesktopMetrics",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DesktopMetricsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/saved-paths": {
+      "get": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "ListSavedPaths",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SavedPathSummaryDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "SavePath",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavePathRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedPathDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/saved-paths/{id}": {
+      "get": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "GetSavedPath",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedPathDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "UpdateSavedPath",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSavedPathRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedPathDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "DeleteSavedPath",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/v1/saved-paths/{id}/copy": {
+      "post": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "CopySavedPath",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedPathDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/v1/saved-paths/{id}/revalidate": {
+      "post": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "RevalidateSavedPath",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevalidateSavedPathRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedPathRevalidationDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/v1/saved-paths/{id}/export": {
+      "post": {
+        "tags": [
+          "Desktop API v1"
+        ],
+        "operationId": "ExportSavedPath",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportSavedPathRequestDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkdownExportDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AmbiguityDto": {
+        "required": [
+          "role",
+          "query",
+          "candidates"
+        ],
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SymbolDto"
+            }
+          }
+        }
+      },
+      "AppInfoDto": {
+        "required": [
+          "apiVersion",
+          "productVersion",
+          "runtime",
+          "operatingSystem"
+        ],
+        "type": "object",
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "productVersion": {
+            "type": "string"
+          },
+          "runtime": {
+            "type": "string"
+          },
+          "operatingSystem": {
+            "type": "string"
+          }
+        }
+      },
+      "BoundaryKindDto": {
+        "enum": [
+          "None",
+          "Interface",
+          "Conditional",
+          "Async",
+          "Event",
+          "Process",
+          "Grpc",
+          "PInvoke",
+          "Native",
+          "StateChange",
+          "InputOutput",
+          "Exception"
+        ]
+      },
+      "BreakpointSuggestionDto": {
+        "required": [
+          "action",
+          "label",
+          "candidateCanonicalKey"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "candidateCanonicalKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "CollapsedPathStepDto": {
+        "required": [
+          "originalIndex",
+          "symbol",
+          "incomingEdge",
+          "role",
+          "roleLabel",
+          "boundary",
+          "evidence"
+        ],
+        "type": "object",
+        "properties": {
+          "originalIndex": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "symbol": {
+            "$ref": "#/components/schemas/SymbolDto"
+          },
+          "incomingEdge": {
+            "$ref": "#/components/schemas/EdgeDto"
+          },
+          "role": {
+            "$ref": "#/components/schemas/PathNodeRoleDto"
+          },
+          "roleLabel": {
+            "type": "string"
+          },
+          "boundary": {
+            "$ref": "#/components/schemas/BoundaryKindDto"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceDto"
+            }
+          }
+        }
+      },
+      "CompletenessDto": {
+        "required": [
+          "status",
+          "partial",
+          "truncated",
+          "absenceAuthoritative",
+          "retainedLastGood",
+          "projections",
+          "failures"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "absenceAuthoritative": {
+            "type": "boolean"
+          },
+          "retainedLastGood": {
+            "type": "boolean"
+          },
+          "projections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectionStatusDto"
+            }
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "DesktopMetricsDto": {
+        "required": [
+          "pathQueries",
+          "mcpCalls",
+          "mcpFailures",
+          "lastMcpDurationMilliseconds",
+          "lastPathDurationMilliseconds",
+          "lastFirstPathMilliseconds",
+          "lastNodeCount",
+          "lastEdgeCount",
+          "cacheHits",
+          "truncatedQueries",
+          "breakpoints"
+        ],
+        "type": "object",
+        "properties": {
+          "pathQueries": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "mcpCalls": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "mcpFailures": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "lastMcpDurationMilliseconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "lastPathDurationMilliseconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "lastFirstPathMilliseconds": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "lastNodeCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "lastEdgeCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "cacheHits": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "truncatedQueries": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "breakpoints": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          }
+        }
+      },
+      "DesktopPrivacySettingsDto": {
+        "required": [
+          "historyEnabled"
+        ],
+        "type": "object",
+        "properties": {
+          "historyEnabled": {
+            "type": "boolean"
+          }
+        }
+      },
+      "EdgeDto": {
+        "required": [
+          "fromCanonicalKey",
+          "toCanonicalKey",
+          "relation",
+          "confidence",
+          "boundary",
+          "manual",
+          "evidence"
+        ],
+        "type": "object",
+        "properties": {
+          "fromCanonicalKey": {
+            "type": "string"
+          },
+          "toCanonicalKey": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/EvidenceConfidenceDto"
+          },
+          "boundary": {
+            "$ref": "#/components/schemas/BoundaryKindDto"
+          },
+          "manual": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceDto"
+            }
+          }
+        }
+      },
+      "EvidenceConfidenceDto": {
+        "enum": [
+          "Unknown",
+          "Exact",
+          "Semantic",
+          "Inferred",
+          "Runtime",
+          "Manual"
+        ]
+      },
+      "EvidenceDto": {
+        "required": [
+          "range",
+          "confidence",
+          "producer",
+          "condition",
+          "metadata"
+        ],
+        "type": "object",
+        "properties": {
+          "range": {
+            "$ref": "#/components/schemas/SourceRangeDto"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/EvidenceConfidenceDto"
+          },
+          "producer": {
+            "type": "string"
+          },
+          "condition": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "metadata": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ExportSavedPathRequestDto": {
+        "required": [
+          "includeEvidence",
+          "includeSensitivePaths"
+        ],
+        "type": "object",
+        "properties": {
+          "includeEvidence": {
+            "type": "boolean"
+          },
+          "includeSensitivePaths": {
+            "type": "boolean"
+          }
+        }
+      },
+      "IndexFailureDto": {
+        "required": [
+          "subject",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "IndexStatusDto": {
+        "enum": [
+          "Unknown",
+          "Indexing",
+          "Ok",
+          "Partial",
+          "Degraded"
+        ]
+      },
+      "ManualRelationDto": {
+        "required": [
+          "fromCanonicalKey",
+          "toCanonicalKey",
+          "label"
+        ],
+        "type": "object",
+        "properties": {
+          "fromCanonicalKey": {
+            "type": "string"
+          },
+          "toCanonicalKey": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      },
+      "MarkdownExportDto": {
+        "required": [
+          "fileName",
+          "content"
+        ],
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        }
+      },
+      "McpHealthDto": {
+        "required": [
+          "state",
+          "serverName",
+          "serverVersion",
+          "restartCount",
+          "tools",
+          "diagnostics",
+          "lastFailure"
+        ],
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "serverName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "serverVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "restartCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lastFailure": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "PathBreakpointDto": {
+        "required": [
+          "reason",
+          "message",
+          "lastResolvedSymbol",
+          "candidateNextSteps",
+          "suggestions"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/PathBreakpointReasonDto"
+          },
+          "message": {
+            "type": "string"
+          },
+          "lastResolvedSymbol": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SymbolDto"
+              }
+            ]
+          },
+          "candidateNextSteps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SymbolDto"
+            }
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BreakpointSuggestionDto"
+            }
+          }
+        }
+      },
+      "PathBreakpointReasonDto": {
+        "enum": [
+          "Unknown",
+          "AmbiguousSymbol",
+          "Reflection",
+          "DynamicDispatch",
+          "MissingProjection",
+          "ScopePartial",
+          "SearchLimit",
+          "Timeout",
+          "Cancelled",
+          "NoEvidence",
+          "RequiredWaypointMissing",
+          "ExcludedModule",
+          "IndexIncomplete",
+          "Truncated"
+        ]
+      },
+      "PathCandidateDto": {
+        "required": [
+          "id",
+          "rank",
+          "score",
+          "steps",
+          "breakpoint"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rank": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "score": {
+            "$ref": "#/components/schemas/PathScoreDto"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PathStepDto"
+            }
+          },
+          "breakpoint": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PathBreakpointDto"
+              }
+            ]
+          }
+        }
+      },
+      "PathCompressionReasonDto": {
+        "enum": [
+          "None",
+          "LinearImplementationDetail",
+          "GeneratedGlue"
+        ]
+      },
+      "PathNodeRoleDto": {
+        "enum": [
+          "Unknown",
+          "Entry",
+          "UserInterface",
+          "Command",
+          "Application",
+          "Service",
+          "Contract",
+          "Handler",
+          "Interop",
+          "NativeExport",
+          "Algorithm",
+          "DataAccess"
+        ]
+      },
+      "PathProgressEventDto": {
+        "required": [
+          "sequence",
+          "queryId",
+          "kind",
+          "occurredAt",
+          "message",
+          "expandedNodes",
+          "depthReached",
+          "candidate",
+          "completeness"
+        ],
+        "type": "object",
+        "properties": {
+          "sequence": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "queryId": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PathProgressKindDto"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "message": {
+            "type": "string"
+          },
+          "expandedNodes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "depthReached": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "candidate": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PathCandidateDto"
+              }
+            ]
+          },
+          "completeness": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CompletenessDto"
+              }
+            ]
+          }
+        }
+      },
+      "PathProgressKindDto": {
+        "enum": [
+          "Started",
+          "Searching",
+          "FirstPath",
+          "Candidate",
+          "LimitReached",
+          "Completed",
+          "Cancelled",
+          "Failed"
+        ]
+      },
+      "PathQueryDto": {
+        "required": [
+          "scopeId",
+          "from",
+          "to",
+          "strategy",
+          "maxDepth",
+          "maxCandidates",
+          "mustPass",
+          "excludedModules"
+        ],
+        "type": "object",
+        "properties": {
+          "scopeId": {
+            "type": "string"
+          },
+          "from": {
+            "$ref": "#/components/schemas/SymbolSelectorDto"
+          },
+          "to": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SymbolSelectorDto"
+              }
+            ]
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/PathStrategyDto"
+          },
+          "maxDepth": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "maxCandidates": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "mustPass": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "excludedModules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PathResultDto": {
+        "required": [
+          "queryId",
+          "query",
+          "paths",
+          "ambiguity",
+          "completeness"
+        ],
+        "type": "object",
+        "properties": {
+          "queryId": {
+            "type": "string"
+          },
+          "query": {
+            "$ref": "#/components/schemas/PathQueryDto"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PathCandidateDto"
+            }
+          },
+          "ambiguity": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AmbiguityDto"
+              }
+            ]
+          },
+          "completeness": {
+            "$ref": "#/components/schemas/CompletenessDto"
+          }
+        }
+      },
+      "PathScoreDto": {
+        "required": [
+          "total",
+          "factors"
+        ],
+        "type": "object",
+        "properties": {
+          "total": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "factors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScoreFactorDto"
+            }
+          }
+        }
+      },
+      "PathSessionDto": {
+        "required": [
+          "queryId",
+          "eventsUrl",
+          "startedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "queryId": {
+            "type": "string"
+          },
+          "eventsUrl": {
+            "type": "string"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PathStepDto": {
+        "required": [
+          "index",
+          "symbol",
+          "incomingEdge",
+          "role",
+          "roleKind",
+          "boundary",
+          "collapsedNodeCount",
+          "compressionReason",
+          "collapsedSteps",
+          "evidence"
+        ],
+        "type": "object",
+        "properties": {
+          "index": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "symbol": {
+            "$ref": "#/components/schemas/SymbolDto"
+          },
+          "incomingEdge": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/EdgeDto"
+              }
+            ]
+          },
+          "role": {
+            "type": "string"
+          },
+          "roleKind": {
+            "$ref": "#/components/schemas/PathNodeRoleDto"
+          },
+          "boundary": {
+            "$ref": "#/components/schemas/BoundaryKindDto"
+          },
+          "collapsedNodeCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "compressionReason": {
+            "$ref": "#/components/schemas/PathCompressionReasonDto"
+          },
+          "collapsedSteps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CollapsedPathStepDto"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceDto"
+            }
+          }
+        }
+      },
+      "PathStrategyDto": {
+        "enum": [
+          "Shortest",
+          "HighestConfidence",
+          "KeyBoundaries"
+        ]
+      },
+      "ProblemDetailsDto": {
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance",
+          "code",
+          "traceId",
+          "errors",
+          "completeness"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "code": {
+            "type": "string"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "errors": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "completeness": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/CompletenessDto"
+              }
+            ]
+          }
+        }
+      },
+      "ProjectionStatusDto": {
+        "required": [
+          "name",
+          "status",
+          "applicable",
+          "authoritative",
+          "retainedLastGood",
+          "failureCount"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "applicable": {
+            "type": "boolean"
+          },
+          "authoritative": {
+            "type": "boolean"
+          },
+          "retainedLastGood": {
+            "type": "boolean"
+          },
+          "failureCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "QueryHistoryEntryDto": {
+        "required": [
+          "id",
+          "createdAt",
+          "query",
+          "outcome"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "query": {
+            "$ref": "#/components/schemas/PathQueryDto"
+          },
+          "outcome": {
+            "type": "string"
+          }
+        }
+      },
+      "RevalidateSavedPathRequestDto": {
+        "required": [
+          "confirmUpdate"
+        ],
+        "type": "object",
+        "properties": {
+          "confirmUpdate": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SavedPathDto": {
+        "required": [
+          "summary",
+          "path",
+          "notes",
+          "layout",
+          "manualRelations"
+        ],
+        "type": "object",
+        "properties": {
+          "summary": {
+            "$ref": "#/components/schemas/SavedPathSummaryDto"
+          },
+          "path": {
+            "$ref": "#/components/schemas/PathResultDto"
+          },
+          "notes": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "layout": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "manualRelations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ManualRelationDto"
+            }
+          }
+        }
+      },
+      "SavedPathRevalidationDto": {
+        "required": [
+          "status",
+          "missingCanonicalKeys",
+          "addedCanonicalKeys",
+          "snapshotUpdated",
+          "currentPath"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/SavedPathValidationStatusDto"
+          },
+          "missingCanonicalKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "addedCanonicalKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "snapshotUpdated": {
+            "type": "boolean"
+          },
+          "currentPath": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PathResultDto"
+              }
+            ]
+          }
+        }
+      },
+      "SavedPathSummaryDto": {
+        "required": [
+          "id",
+          "name",
+          "favorite",
+          "scopeId",
+          "indexVersion",
+          "gitRevision",
+          "validationStatus",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "scopeId": {
+            "type": "string"
+          },
+          "indexVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "gitRevision": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "validationStatus": {
+            "$ref": "#/components/schemas/SavedPathValidationStatusDto"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "SavedPathValidationStatusDto": {
+        "enum": [
+          "Unverified",
+          "Valid",
+          "Changed",
+          "PartiallyInvalid",
+          "Unverifiable"
+        ]
+      },
+      "SavePathRequestDto": {
+        "required": [
+          "name",
+          "path",
+          "indexVersion",
+          "gitRevision",
+          "notes",
+          "layout",
+          "favorite",
+          "manualRelations"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "$ref": "#/components/schemas/PathResultDto"
+          },
+          "indexVersion": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "gitRevision": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "notes": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "layout": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "manualRelations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ManualRelationDto"
+            }
+          }
+        }
+      },
+      "ScopeStatusDto": {
+        "required": [
+          "id",
+          "name",
+          "status",
+          "statusMessage",
+          "isolated",
+          "lastIndexedAt",
+          "projectCount",
+          "failedProjects",
+          "failedFiles",
+          "completeness"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/IndexStatusDto"
+          },
+          "statusMessage": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "isolated": {
+            "type": "boolean"
+          },
+          "lastIndexedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "projectCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "failedProjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IndexFailureDto"
+            }
+          },
+          "failedFiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IndexFailureDto"
+            }
+          },
+          "completeness": {
+            "$ref": "#/components/schemas/CompletenessDto"
+          }
+        }
+      },
+      "ScoreFactorDto": {
+        "required": [
+          "name",
+          "value",
+          "explanation"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      },
+      "SourceRangeDto": {
+        "required": [
+          "filePath",
+          "startLine",
+          "startColumn",
+          "endLine",
+          "endColumn"
+        ],
+        "type": "object",
+        "properties": {
+          "filePath": {
+            "type": "string"
+          },
+          "startLine": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "startColumn": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "endLine": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "endColumn": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "SourceSegmentDto": {
+        "required": [
+          "scopeId",
+          "filePath",
+          "startLine",
+          "endLine",
+          "content",
+          "sha256",
+          "lastModifiedAt",
+          "lastIndexedAt",
+          "mayBeNewerThanIndex",
+          "truncated"
+        ],
+        "type": "object",
+        "properties": {
+          "scopeId": {
+            "type": "string"
+          },
+          "filePath": {
+            "type": "string"
+          },
+          "startLine": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "endLine": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "content": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "lastModifiedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastIndexedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "mayBeNewerThanIndex": {
+            "type": "boolean"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SourceSegmentRequestDto": {
+        "required": [
+          "scopeId",
+          "filePath",
+          "startLine",
+          "endLine"
+        ],
+        "type": "object",
+        "properties": {
+          "scopeId": {
+            "type": "string"
+          },
+          "filePath": {
+            "type": "string"
+          },
+          "startLine": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "endLine": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "SymbolCandidateGroupDto": {
+        "required": [
+          "key",
+          "label",
+          "candidates"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SymbolDto"
+            }
+          }
+        }
+      },
+      "SymbolDto": {
+        "required": [
+          "canonicalKey",
+          "displayName",
+          "fullyQualifiedName",
+          "kind",
+          "language",
+          "scopeId",
+          "project",
+          "signature",
+          "definition"
+        ],
+        "type": "object",
+        "properties": {
+          "canonicalKey": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "fullyQualifiedName": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "scopeId": {
+            "type": "string"
+          },
+          "project": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "signature": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "definition": {
+            "$ref": "#/components/schemas/SourceRangeDto"
+          }
+        }
+      },
+      "SymbolSearchResultDto": {
+        "required": [
+          "query",
+          "candidates",
+          "groups",
+          "ambiguity",
+          "completeness",
+          "matchMode",
+          "offset",
+          "limit",
+          "hasMore"
+        ],
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SymbolDto"
+            }
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SymbolCandidateGroupDto"
+            }
+          },
+          "ambiguity": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/AmbiguityDto"
+              }
+            ]
+          },
+          "completeness": {
+            "$ref": "#/components/schemas/CompletenessDto"
+          },
+          "matchMode": {
+            "type": "string"
+          },
+          "offset": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "limit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "hasMore": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SymbolSelectorDto": {
+        "required": [
+          "canonicalKey",
+          "query"
+        ],
+        "type": "object",
+        "properties": {
+          "canonicalKey": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "query": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "UpdateSavedPathRequestDto": {
+        "required": [
+          "name",
+          "notes",
+          "layout",
+          "favorite",
+          "manualRelations"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "notes": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "layout": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "favorite": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "manualRelations": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/ManualRelationDto"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Desktop API v1"
+    }
+  ]
+}

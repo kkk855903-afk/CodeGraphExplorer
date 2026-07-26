@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      SOURCEGRAPH_MCP_REPO_ROOT: ${{ github.workspace }}\DevBitsLab.Mcp.SourceGraph
+
+    steps:
+      - name: Checkout Code Graph Explorer
+        uses: actions/checkout@v4
+        with:
+          path: CodeGraphExplorer
+
+      - name: Read pinned SourceGraph commit
+        id: sourcegraph
+        shell: pwsh
+        working-directory: CodeGraphExplorer
+        run: |
+          $lock = Get-Content eng/sourcegraph.lock.json -Raw | ConvertFrom-Json
+          "commit=$($lock.commit)" >> $env:GITHUB_OUTPUT
+
+      - name: Checkout pinned SourceGraph
+        uses: actions/checkout@v4
+        with:
+          repository: kkk855903-afk/DevBitsLab.Mcp.SourceGraph
+          ref: ${{ steps.sourcegraph.outputs.commit }}
+          path: DevBitsLab.Mcp.SourceGraph
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: CodeGraphExplorer/src/DevBitsLab.CodeGraphExplorer.Web/package-lock.json
+
+      - name: Verify source and tests
+        shell: pwsh
+        working-directory: CodeGraphExplorer
+        run: |
+          ./eng/desktop/verify.ps1 `
+            -Full `
+            -SourceGraphRoot $env:SOURCEGRAPH_MCP_REPO_ROOT
+
+      - name: Build portable package
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        shell: pwsh
+        working-directory: CodeGraphExplorer
+        run: |
+          ./eng/desktop/package.ps1 `
+            -SourceGraphRoot $env:SOURCEGRAPH_MCP_REPO_ROOT
+
+      - name: Upload portable artifact
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: CodeGraphExplorer-win-x64
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            CodeGraphExplorer/artifacts/desktop/CodeGraphExplorer-*-win-x64.zip
+            CodeGraphExplorer/artifacts/desktop/SHA256SUMS.txt
+            CodeGraphExplorer/artifacts/desktop/manifest.json
+            CodeGraphExplorer/artifacts/desktop/dotnet-sbom.json
+            CodeGraphExplorer/artifacts/desktop/npm-sbom.json
+            CodeGraphExplorer/artifacts/desktop/package-verification.json
+            CodeGraphExplorer/artifacts/desktop/candidate.json

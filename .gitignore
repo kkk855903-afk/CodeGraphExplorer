@@ -1,0 +1,17 @@
+bin/
+obj/
+node_modules/
+dist/
+artifacts/
+TestResults/
+playwright-report/
+.playwright-cli/
+*.tsbuildinfo
+.sourcegraph/
+*.db
+*.db-shm
+*.db-wal
+*.user
+*.suo
+.vs/
+DevBitsLab.CodeGraphExplorer.Desktop.Wpf.exe.WebView2/

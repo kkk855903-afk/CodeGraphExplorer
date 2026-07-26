@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DevBitsLab.CodeGraphExplorer.Application/DevBitsLab.CodeGraphExplorer.Application.csproj" />
+    <Project Path="src/DevBitsLab.CodeGraphExplorer.Api/DevBitsLab.CodeGraphExplorer.Api.csproj" />
+    <Project Path="src/DevBitsLab.CodeGraphExplorer.Contracts/DevBitsLab.CodeGraphExplorer.Contracts.csproj" />
+    <Project Path="src/DevBitsLab.CodeGraphExplorer.Desktop.Wpf/DevBitsLab.CodeGraphExplorer.Desktop.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DevBitsLab.CodeGraphExplorer.Application.Tests/DevBitsLab.CodeGraphExplorer.Application.Tests.csproj" />
+    <Project Path="tests/DevBitsLab.CodeGraphExplorer.Api.Tests/DevBitsLab.CodeGraphExplorer.Api.Tests.csproj" />
+    <Project Path="tests/DevBitsLab.CodeGraphExplorer.E2ETests/DevBitsLab.CodeGraphExplorer.E2ETests.csproj" />
+  </Folder>
+</Solution>

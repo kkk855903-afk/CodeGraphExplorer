@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Description>Versioned transport-neutral HTTP and progress contracts for Code Graph Explorer.</Description>
+  </PropertyGroup>
+</Project>

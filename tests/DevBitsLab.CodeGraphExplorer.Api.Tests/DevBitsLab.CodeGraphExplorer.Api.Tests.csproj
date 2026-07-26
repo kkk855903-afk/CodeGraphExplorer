@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DevBitsLab.CodeGraphExplorer.Api\DevBitsLab.CodeGraphExplorer.Api.csproj" />
+    <ProjectReference Include="..\..\src\DevBitsLab.CodeGraphExplorer.Contracts\DevBitsLab.CodeGraphExplorer.Contracts.csproj" />
+    <ProjectReference Include="$(SourceGraphRepoRoot)\src\DevBitsLab.Mcp.SourceGraph.Server\DevBitsLab.Mcp.SourceGraph.Server.csproj"
+                      ReferenceOutputAssembly="false" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="coverlet.collector" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

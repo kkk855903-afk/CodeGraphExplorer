@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Description>Windows desktop owner for Code Graph Explorer.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DevBitsLab.CodeGraphExplorer.E2ETests" />
+    <ProjectReference Include="..\DevBitsLab.CodeGraphExplorer.Api\DevBitsLab.CodeGraphExplorer.Api.csproj" />
+    <PackageReference Include="Microsoft.Web.WebView2" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('..\DevBitsLab.CodeGraphExplorer.Web\dist\index.html')">
+    <Content Include="..\DevBitsLab.CodeGraphExplorer.Web\dist\**\*"
+             Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
