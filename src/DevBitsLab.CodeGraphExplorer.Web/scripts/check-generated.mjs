@@ -39,7 +39,8 @@ try {
     readFile(generated, "utf8"),
     readFile(committed, "utf8"),
   ]);
-  if (expected !== actual) {
+  const normalizeNewlines = (value) => value.replaceAll("\r\n", "\n");
+  if (normalizeNewlines(expected) !== normalizeNewlines(actual)) {
     process.stderr.write(
       "Generated API types are stale. Run `npm run generate:api` and commit the result.\n",
     );
